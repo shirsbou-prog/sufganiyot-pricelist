@@ -222,6 +222,7 @@
   var WA = "972534247937";
   var BOX_PRICE = {5:75, 15:220, 20:290};
   var FLAVORS = ["קינדר בואנו (מהדרין)","נוטלה (מהדרין)","פיסטוק","פטיסייר","קרם ברולה וקרמל","בייגלה מלוח","שוקולד לבן","אוראו","עוגיות קרמל (לוטוס)","לימון מרנג (פאי לימון)"];
+  var OFF = [5]; // hidden flavors, kept in list so sheet columns stay aligned (5 = salted pretzel)
   var FLAVOR_IMG = ["fl-bueno.jpg","fl-nutella.jpg","fl-pistachio.jpg","fl-patissier.jpg","fl-brulee.jpg","fl-pretzel.jpg","fl-whitechoc.jpg","fl-oreo.jpg","fl-lotus.jpg","fl-lemon.jpg"];
   var JAM = 10, SFENJ = 29, FRIC8 = 180, FRIC12 = 260, SEP = 45;
   // pickup days; cutoff in Israel time (UTC+2 in December)
@@ -261,7 +262,7 @@
 
   // flavors no longer sold: hidden from the page, kept in the list so the sheet columns stay aligned
   var HIDDEN = {5:true}; // 5 = בייגלה מלוח (removed 2026-12-01)
-  document.getElementById('menu').innerHTML = FLAVORS.map(function(f,i){
+  document.getElementById('menu').innerHTML = FLAVORS.map(function(f,i){ if(OFF.indexOf(i)>=0) return '';
     if(HIDDEN[i]) return '';
     return '<figure><img class="mthumb" src="files/'+FLAVOR_IMG[i]+'" alt="'+f+'">'+f+'</figure>'; }).join('');
 
@@ -274,7 +275,7 @@
       var h='<div class="box'+(full?' full':'')+'" id="box'+bi+'"><div class="boxhead"><span class="bt">מארז '+b.size+' יח׳ · '+BOX_PRICE[b.size]+' ₪</span>'+
         '<span class="bc">'+(full?'המארז מלא ✓':'נבחרו '+n+' מתוך '+b.size)+'</span><button type="button" class="bdel" data-del="'+bi+'">הסרה</button></div>';
       if(b.open){
-        h+='<div class="boxbody">'+FLAVORS.map(function(f,i){
+        h+='<div class="boxbody">'+FLAVORS.map(function(f,i){ if(OFF.indexOf(i)>=0) return '';
           if(HIDDEN[i]) return '';
           return '<div class="row"><img class="thumb" src="files/'+FLAVOR_IMG[i]+'" alt=""><div class="name">'+f+'</div>'+
             '<div class="stepper"><button type="button" data-k="bx" data-b="'+bi+'" data-i="'+i+'" data-d="-1" aria-label="פחות"'+(b.fl[i]?'':' disabled')+'>−</button>'+
