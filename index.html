@@ -259,7 +259,10 @@
       '<small>'+(closed ? 'ההזמנות ליום הזה נסגרו' : hours+' · הזמנה '+d.cutTxt)+'</small></label>';
   }).join('');
 
+  // flavors no longer sold: hidden from the page, kept in the list so the sheet columns stay aligned
+  var HIDDEN = {5:true}; // 5 = בייגלה מלוח (removed 2026-12-01)
   document.getElementById('menu').innerHTML = FLAVORS.map(function(f,i){
+    if(HIDDEN[i]) return '';
     return '<figure><img class="mthumb" src="files/'+FLAVOR_IMG[i]+'" alt="'+f+'">'+f+'</figure>'; }).join('');
 
   function boxCount(b){ return b.fl.reduce(function(x,y){return x+y},0); }
@@ -272,6 +275,7 @@
         '<span class="bc">'+(full?'המארז מלא ✓':'נבחרו '+n+' מתוך '+b.size)+'</span><button type="button" class="bdel" data-del="'+bi+'">הסרה</button></div>';
       if(b.open){
         h+='<div class="boxbody">'+FLAVORS.map(function(f,i){
+          if(HIDDEN[i]) return '';
           return '<div class="row"><img class="thumb" src="files/'+FLAVOR_IMG[i]+'" alt=""><div class="name">'+f+'</div>'+
             '<div class="stepper"><button type="button" data-k="bx" data-b="'+bi+'" data-i="'+i+'" data-d="-1" aria-label="פחות"'+(b.fl[i]?'':' disabled')+'>−</button>'+
             '<span class="q">'+b.fl[i]+'</span><button type="button" class="inc" data-k="bx" data-b="'+bi+'" data-i="'+i+'" data-d="1" aria-label="עוד"'+(full?' disabled':'')+'>+</button></div></div>';
