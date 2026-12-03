@@ -140,6 +140,12 @@
   </div>
 
   <div class="block">
+    <div class="h">ערכת קישוט סופגניות <span style="display:inline-block;font-size:12px;color:#fff;background:#d81b60;border-radius:20px;padding:2px 10px;vertical-align:middle">חדש!</span></div>
+    <div class="sub">מקשטים סופגניות כמו בקונדיטוריה, חוויה מתוקה לכל המשפחה.<br>5 סופגניות בעבודת יד, 3 מילויים מוכנים לזילוף, 3 תוספות מפנקות, שוקולד איכותי לציפוי ודף הוראות.</div>
+    <div id="kit"></div>
+  </div>
+
+  <div class="block">
     <div class="h">סופגניית ריבה</div>
     <div class="sub">ריבת תות, אפשר להזמין גם בודדות</div>
     <div id="jam"></div>
@@ -225,7 +231,7 @@
   var FLAVORS = ["קינדר בואנו (מהדרין)","נוטלה (מהדרין)","פיסטוק","פטיסייר","קרם ברולה וקרמל","בייגלה מלוח","שוקולד לבן","אוראו","עוגיות קרמל (לוטוס)","לימון מרנג (פאי לימון)"];
   var OFF = [5]; // hidden flavors, kept in list so sheet columns stay aligned (5 = salted pretzel)
   var FLAVOR_IMG = ["fl-bueno.jpg","fl-nutella.jpg","fl-pistachio.jpg","fl-patissier.jpg","fl-brulee.jpg","fl-pretzel.jpg","fl-whitechoc.jpg","fl-oreo.jpg","fl-lotus.jpg","fl-lemon.jpg"];
-  var JAM = 10, SFENJ = 29, FRIC8 = 180, FRIC12 = 260, SEP = 45;
+  var KIT = 69, JAM = 10, SFENJ = 29, FRIC8 = 180, FRIC12 = 260, SEP = 45;
   // pickup days; cutoff in Israel time (UTC+2 in December)
   var DAYS = [
     {id:"4.12", label:"שישי 4.12 · נר ראשון", fri:true, places:"fri4", hrs:"איסוף מהקונדיטוריה (סמטת הבוקרים 5, מזור) 09:00 עד 11:00", cutoff:"2026-12-03T16:00:00+02:00", cutTxt:"עד חמישי 3.12 בשעה 16:00"},
@@ -241,7 +247,7 @@
     shilo: [["הקונדיטוריה, סמטת הבוקרים 5, מושב מזור","15:00 עד 17:00"],["נקודת חלוקה בגוש שילה","15:00 עד 17:00 · הכתובת תישלח בהמשך"]]
   };
 
-  var s = {boxes:[], jam:0, sfSugar:0, sfPowder:0, f8:0, f12:0, date:null, place:null};
+  var s = {boxes:[], kit:0, jam:0, sfSugar:0, sfPowder:0, f8:0, f12:0, date:null, place:null};
 
   function stepperRow(key, idx, name, sub, price, img){
     return '<div class="row">' + (img ? '<img class="thumb" src="files/'+img+'" alt="">' : '<span class="thumb"></span>') +
@@ -249,6 +255,7 @@
       '<div class="stepper"><button type="button" data-k="'+key+'" data-i="'+idx+'" data-d="-1" aria-label="פחות">−</button>' +
       '<span class="q" id="q_'+key+idx+'">0</span><button type="button" class="inc" data-k="'+key+'" data-i="'+idx+'" data-d="1" aria-label="עוד">+</button></div></div>';
   }
+  document.getElementById('kit').innerHTML = stepperRow('kit','','ערכת קישוט סופגניות','באיסוף עצמי','69 ₪','kit.jpg?v=1');
   document.getElementById('jam').innerHTML = stepperRow('jam','','סופגניית ריבה','','10 ₪','jam.jpg?v=2');
   document.getElementById('sfenj').innerHTML = stepperRow('sfSugar','',"ספינג' מצופה סוכר",'6 יחידות','29 ₪','sfenj-sugar.jpg?v=3') + stepperRow('sfPowder','',"ספינג' אבקת סוכר",'6 יחידות','29 ₪','sfenj-powder.jpg?v=3');
   document.getElementById('fric').innerHTML = stepperRow('f8','','מארז 8 פריקסה','','180 ₪','fricassee.jpg?v=2') + stepperRow('f12','','מארז 12 פריקסה','','260 ₪','fricassee.jpg?v=2');
@@ -294,13 +301,14 @@
     s.boxes.forEach(function(b,bi){ sufg+=BOX_PRICE[b.size]; bx[b.size]++; b.fl.forEach(function(v,i){fl[i]+=v}); if(missing<0 && boxCount(b)<b.size) missing=bi; });
     var fricBoxes=s.f8+s.f12;
     var sep=document.getElementById('sep').checked && fricBoxes>0;
-    var total = sufg + s.jam*JAM + (s.sfSugar+s.sfPowder)*SFENJ + s.f8*FRIC8 + s.f12*FRIC12 + (sep?fricBoxes*SEP:0);
+    var total = sufg + s.kit*KIT + s.jam*JAM + (s.sfSugar+s.sfPowder)*SFENJ + s.f8*FRIC8 + s.f12*FRIC12 + (sep?fricBoxes*SEP:0);
     return {bx:bx, fl:fl, missing:missing, sufg:sufg, sep:sep, total:total, fricBoxes:fricBoxes};
   }
 
   function summary(c){
     var L=[];
     s.boxes.forEach(function(b){ L.push('מארז '+b.size+' סופגניות · '+BOX_PRICE[b.size]+' ₪'); L.push('   '+(boxLine(b)||'עוד לא נבחרו טעמים')); });
+    if(s.kit) L.push('ערכת קישוט סופגניות × '+s.kit+' · '+(s.kit*KIT)+' ₪');
     if(s.jam) L.push('סופגניית ריבה × '+s.jam+' · '+(s.jam*JAM)+' ₪');
     if(s.sfSugar) L.push("ספינג' מצופה סוכר (6 יח') × "+s.sfSugar+' · '+(s.sfSugar*SFENJ)+' ₪');
     if(s.sfPowder) L.push("ספינג' אבקת סוכר (6 יח') × "+s.sfPowder+' · '+(s.sfPowder*SFENJ)+' ₪');
@@ -314,7 +322,7 @@
     renderBoxes();
     document.getElementById('pick').classList.toggle('hidden', s.boxes.length>0);
     document.getElementById('boxBtns').classList.toggle('wait', s.boxes.length===0);
-    ['jam','sfSugar','sfPowder','f8','f12'].forEach(function(k){ document.getElementById('q_'+k).textContent=s[k]; });
+    ['kit','jam','sfSugar','sfPowder','f8','f12'].forEach(function(k){ document.getElementById('q_'+k).textContent=s[k]; });
     var c=calc();
     document.getElementById('sepWrap').classList.toggle('hidden', c.fricBoxes===0);
     var L=summary(c);
@@ -390,7 +398,7 @@
 
     var p = {form:'hanukkah', pickupDay:DAYS[s.date].id, place:placeText(), fullName:name.value.trim(), phone:phone.value.trim(),
       box5:c.bx[5], box15:c.bx[15], box20:c.bx[20],
-      jam:s.jam, sfSugar:s.sfSugar, sfPowder:s.sfPowder, f8:s.f8, f12:s.f12, sep:c.sep?'כן':'לא', note:note, total:c.total, summary:L.join('\n')};
+      kit:s.kit, jam:s.jam, sfSugar:s.sfSugar, sfPowder:s.sfPowder, f8:s.f8, f12:s.f12, sep:c.sep?'כן':'לא', note:note, total:c.total, summary:L.join('\n')};
     FLAVORS.forEach(function(f,i){ p['fl'+i]=c.fl[i]; });
     var btn=this; btn.disabled=true; btn.lastChild.textContent='שולחים...';
     var go=function(){ location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg); btn.disabled=false; btn.lastChild.textContent='שליחת ההזמנה בוואטסאפ'; };
